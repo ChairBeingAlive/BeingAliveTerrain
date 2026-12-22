@@ -1,0 +1,47 @@
+# BeingAliveTerrain instructions
+
+## Commands
+
+Build the plug-in from the repository root:
+
+```sh
+dotnet build BeingAliveTerrain.csproj -c Release
+```
+
+Prepare the Yak package files from the repository root:
+
+```sh
+python3 scripts/prepare_yak_pkg.py
+```
+
+Check the version entries:
+
+```sh
+python3 scripts/version.py check
+```
+
+## Package layout
+
+The package script writes this layout:
+
+```text
+artifacts/yak-package/
+  appIcon.png
+  LICENSE.txt
+  THIRD-PARTY-NOTICES.txt
+  manifest.yml
+  net8.0/
+    BeingAliveTerrain.deps.json
+    BeingAliveTerrain.gha
+    BeingAliveTerrain.pdb
+    BeingAliveTerrain.runtimeconfig.json
+    System.Drawing.Common.dll
+```
+
+## Rules
+
+- Keep the plug-in GUID `d3b8edbb-54d2-4d80-ac59-a04b9f77f1dd` and each component GUID.
+- Keep each component's inputs and outputs. Existing `.gh` files depend on them.
+- Keep each source file below 2,000 lines. `src/Analysis/WaterAnalysis.cs` has 1,550 lines.
+- Do not include files that Rhino supplies in the package.
+- Do not commit build output.

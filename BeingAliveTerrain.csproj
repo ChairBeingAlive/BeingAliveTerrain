@@ -16,10 +16,10 @@
   
   <PropertyGroup>
     <!-- Specifies information for Assembly and Yak -->
-    <Version>1.0</Version>
+    <Version>0.2.3</Version>
     <Title>BeingAliveTerrain</Title>
-    <Company>ETH ZUrich</Company>
-    <Description>Description of BeingAliveTerrain</Description>
+    <Company>ETH Zurich</Company>
+    <Description>A mesh-based terrain modelling and analysis plugin developed at the Chair of Being Alive @ ETH Zurich.</Description>
   </PropertyGroup>
   
   <ItemGroup>

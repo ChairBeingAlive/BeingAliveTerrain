@@ -1,0 +1,3 @@
+[codespell]
+# Eto is the exact name used by Rhino's supplied assembly files.
+ignore-words-list = Eto

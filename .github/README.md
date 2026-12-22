@@ -72,19 +72,65 @@ For Rhino 8+, users can use the embedded `PackageManager` to install the plugin 
 
 ### Manual Installation
 
-1. Download the latest `.gha` file from the [Releases](https://github.com/ChairBeingAlive/BeingAliveTerrain/releases) page
-2. Copy the file to your Grasshopper Libraries folder:
-   - Windows: `%AppData%\Grasshopper\Libraries`
-   - Mac: `~/Library/Application Support/McNeel/Rhinoceros/Scripts`
-3. Unblock the file (Windows: Right-click → Properties → Unblock)
-4. Restart Rhino/Grasshopper
+1. Download the latest `.yak` file from the [Releases](https://github.com/ChairBeingAlive/BeingAliveTerrain/releases) page.
+2. A `.yak` file is a ZIP archive. Extract the archive.
+3. Copy all files from its `net8.0` folder to the folder that Grasshopper opens with **File > Special Folders > Components Folder**.
+4. On Windows, right-click `BeingAliveTerrain.gha`, select **Properties**, then select **Unblock** if that option appears.
+5. Restart Rhino and Grasshopper.
 
 ## System Requirements
 
-- Rhino 8.15 or higher
+- Rhino 8.21 or higher (the 0.2.3 package targets `rh8_21`)
 - Grasshopper 1.0 or higher
 - .NET 8.0 Runtime
 - Windows or macOS
+
+## Build from source
+
+Install the .NET 8 SDK. Run this command from the repository root:
+
+```sh
+dotnet build BeingAliveTerrain.csproj -c Release
+```
+
+## Build a Yak package
+
+Run the package script from the repository root:
+
+```sh
+python3 scripts/prepare_yak_pkg.py
+```
+
+Build the package from `artifacts/yak-package/` with the Yak tool that ships with Rhino 8.
+
+On Windows, run:
+
+```powershell
+cd artifacts/yak-package
+& "C:\Program Files\Rhino 8\System\Yak.exe" build --platform any
+```
+
+On macOS, run:
+
+```sh
+cd artifacts/yak-package
+"/Applications/Rhino 8.app/Contents/Resources/bin/yak" build --platform any
+```
+
+## Release a version
+
+Set the version, commit the change, then create and push an annotated tag. Use the tag message as the release text:
+
+```sh
+python3 scripts/version.py set X.Y.Z
+git add BeingAliveTerrain.csproj src/Core/batInfo.cs .github/README.md
+git commit -m "Set version X.Y.Z"
+git tag -a vX.Y.Z -m "Release text"
+git push origin main
+git push origin vX.Y.Z
+```
+
+The workflow creates the GitHub release and pushes the Yak package. The Yak push needs the secret `YAK_TOKEN` of the repository or of its organization.
 
 ## Credit & Citation
 
@@ -97,7 +143,7 @@ If `BeingAliveTerrain` contributes to an academic publication, please cite it as
   title = {BeingAliveTerrain},
   author = {Zhao Ma},
   url = {https://github.com/ChairBeingAlive/BeingAliveTerrain},
-version = {0.1.3},
+version = {0.2.3},
   year = {2024}
 }
 ```

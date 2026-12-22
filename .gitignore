@@ -363,3 +363,6 @@ MigrationBackup/
 FodyWeavers.xsd
 _release/manifest.yml
 *.3dmbak
+
+yak.exe
+*.yak
