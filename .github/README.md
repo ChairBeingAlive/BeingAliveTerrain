@@ -80,7 +80,7 @@ For Rhino 8+, users can use the embedded `PackageManager` to install the plugin 
 
 ## System Requirements
 
-- Rhino 8.21 or higher (the 0.2.3 package targets `rh8_21`)
+- Rhino 8.21 or higher (the package targets `rh8_21`)
 - Grasshopper 1.0 or higher
 - .NET 8.0 Runtime
 - Windows or macOS
@@ -143,7 +143,7 @@ If `BeingAliveTerrain` contributes to an academic publication, please cite it as
   title = {BeingAliveTerrain},
   author = {Zhao Ma},
   url = {https://github.com/ChairBeingAlive/BeingAliveTerrain},
-version = {0.2.3},
+version = {0.2.4},
   year = {2024}
 }
 ```

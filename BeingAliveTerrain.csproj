@@ -16,7 +16,7 @@
   
   <PropertyGroup>
     <!-- Specifies information for Assembly and Yak -->
-    <Version>0.2.3</Version>
+    <Version>0.2.4</Version>
     <Title>BeingAliveTerrain</Title>
     <Company>ETH Zurich</Company>
     <Description>A mesh-based terrain modelling and analysis plugin developed at the Chair of Being Alive @ ETH Zurich.</Description>
