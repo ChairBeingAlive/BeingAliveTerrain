@@ -143,7 +143,7 @@ If `BeingAliveTerrain` contributes to an academic publication, please cite it as
   title = {BeingAliveTerrain},
   author = {Zhao Ma},
   url = {https://github.com/ChairBeingAlive/BeingAliveTerrain},
-version = {0.2.4},
+version = {0.2.5},
   year = {2024}
 }
 ```
