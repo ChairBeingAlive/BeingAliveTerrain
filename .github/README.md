@@ -164,7 +164,7 @@ BeingAliveTerrain is created and maintained by academics: Please cite `BeingAliv
 ## Technical Details
 
 - **Target Framework**: .NET 8.0 (Windows and cross-platform)
-- **Dependencies**: Grasshopper SDK, System.Drawing.Common
+- **Dependencies**: Grasshopper SDK
 - **Color Maps**: 6 built-in perceptually-uniform and diverging color schemes
 - **Interpolation**: SmootherStep (Ken Perlin's improved smoothstep) for natural terrain transitions
 

@@ -28,15 +28,16 @@ The package script writes this layout:
 artifacts/yak-package/
   appIcon.png
   LICENSE.txt
-  THIRD-PARTY-NOTICES.txt
   manifest.yml
   net8.0/
     BeingAliveTerrain.deps.json
     BeingAliveTerrain.gha
     BeingAliveTerrain.pdb
     BeingAliveTerrain.runtimeconfig.json
-    System.Drawing.Common.dll
 ```
+
+The package has no file of another party. Rhino supplies `System.Drawing.Common.dll`, so the
+project has no package reference to it, and the package script rejects that file.
 
 ## Rules
 

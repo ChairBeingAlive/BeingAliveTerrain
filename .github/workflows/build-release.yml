@@ -99,12 +99,10 @@ jobs:
               "manifest.yml",
               "appIcon.png",
               "LICENSE.txt",
-              "THIRD-PARTY-NOTICES.txt",
               "net8.0/BeingAliveTerrain.deps.json",
               "net8.0/BeingAliveTerrain.gha",
               "net8.0/BeingAliveTerrain.pdb",
               "net8.0/BeingAliveTerrain.runtimeconfig.json",
-              "net8.0/System.Drawing.Common.dll",
           }
           with zipfile.ZipFile(sys.argv[1]) as archive:
               files = [name for name in archive.namelist() if not name.endswith("/")]

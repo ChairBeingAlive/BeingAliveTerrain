@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import re
 import shutil
 import sys
@@ -28,6 +27,7 @@ RHINO_FILES = {
     "Rhino.UI.dll",
     "RhinoWindows.dll",
     "Microsoft.macOS.dll",
+    "System.Drawing.Common.dll",
 }
 
 
@@ -52,12 +52,6 @@ def plugin_id() -> str:
     if match is None:
         raise ValueError("src/Core/batInfo.cs must define the plug-in Id")
     return match.group(1).lower()
-
-
-def nuget_license() -> Path:
-    packages = os.environ.get("NUGET_PACKAGES")
-    package_root = Path(packages).expanduser() if packages else Path.home() / ".nuget" / "packages"
-    return package_root / "system.drawing.common" / "8.0.21" / "LICENSE.TXT"
 
 
 def manifest_text(version: str, guid: str) -> str:
@@ -99,8 +93,7 @@ def require_inputs() -> tuple[list[Path], Path, str, str]:
 
     icon = ROOT / "_release" / "appIcon.png"
     license_file = ROOT / ".github" / "LICENSE.txt"
-    drawing_license = nuget_license()
-    missing = [path for path in (icon, license_file, drawing_license) if not path.is_file()]
+    missing = [path for path in (icon, license_file) if not path.is_file()]
     if missing:
         raise FileNotFoundError("required package files are missing: " + ", ".join(map(str, missing)))
 
@@ -110,7 +103,6 @@ def require_inputs() -> tuple[list[Path], Path, str, str]:
 def prepare() -> None:
     files, icon, version, guid = require_inputs()
     license_file = ROOT / ".github" / "LICENSE.txt"
-    drawing_license = nuget_license()
     manifest = manifest_text(version, guid)
 
     if YAK_PACKAGE.exists():
@@ -122,7 +114,6 @@ def prepare() -> None:
         shutil.copy2(source, runtime / source.name)
     shutil.copy2(icon, YAK_PACKAGE / "appIcon.png")
     shutil.copy2(license_file, YAK_PACKAGE / "LICENSE.txt")
-    shutil.copy2(drawing_license, YAK_PACKAGE / "THIRD-PARTY-NOTICES.txt")
     with (YAK_PACKAGE / "manifest.yml").open("w", encoding="utf-8", newline="\n") as manifest_file:
         manifest_file.write(manifest)
 
