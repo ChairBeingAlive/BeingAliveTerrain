@@ -1,0 +1,9 @@
+{
+  "plugin": {"name": "BeingAliveTerrain", "id": "d3b8edbb-54d2-4d80-ac59-a04b9f77f1dd"},
+  "files": [
+    {"file": "terrain-0.2.3-all.gh"},
+    {"file": "terrain-0.2.3-wired.gh"},
+    {"file": "terrain-0.2.4-mac-all.gh"},
+    {"file": "terrain-0.2.4-mac-wired.gh"}
+  ]
+}
